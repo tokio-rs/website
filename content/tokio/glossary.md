@@ -69,7 +69,7 @@ do multiple things on one task using tools such as `join!`.
 Spawning is when the [`tokio::spawn`] function is used to create a new task. It
 can also refer to creating new thread with [`std::thread::spawn`].
 
-[`tokio::spawn`]: https://docs.rs/tokio/1/tokio/fn.spawn.html
+[`tokio::spawn`]: https://docs.rs/tokio/1/tokio/task/fn.spawn.html
 [`std::thread::spawn`]: https://doc.rust-lang.org/stable/std/thread/fn.spawn.html
 
 ## Async block
@@ -178,7 +178,7 @@ Tokio's stream utilities are currently provided by the [`tokio-stream`] crate.
 Once the `Stream` trait is stabilized in std, the stream utilities will be moved
 into the `tokio` crate.
 
-[`Stream`]: https://docs.rs/tokio-stream/0.1/tokio/trait.Stream.html
+[`Stream`]: https://docs.rs/futures-core/0.3/futures_core/stream/trait.Stream.html
 [`tokio-stream`]: https://docs.rs/tokio-stream
 [`Iterator`]: https://doc.rust-lang.org/stable/std/iter/trait.Iterator.html
 [`AsyncRead`]: https://docs.rs/tokio/1/tokio/io/trait.AsyncRead.html

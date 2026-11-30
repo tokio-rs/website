@@ -220,21 +220,21 @@ As always, if you have questions you can find us in the [Tokio Discord] server.
 [docs]: https://docs.rs/axum
 [examples]: https://github.com/tokio-rs/axum/tree/master/examples
 [`FromRequest`]: https://docs.rs/axum/latest/axum/extract/trait.FromRequest.html
-[`Json`]: https://docs.rs/axum/latest/axum/extract/struct.Json.html
+[`Json`]: https://docs.rs/axum/0.1/axum/extract/struct.Json.html
 [`IntoResponse`]: https://docs.rs/axum/latest/axum/response/trait.IntoResponse.html
 [`service_fn`]: https://docs.rs/tower/latest/tower/fn.service_fn.html
 [`ServeFile`]: https://docs.rs/tower-http/latest/tower_http/services/struct.ServeFile.html
 [Tokio Discord]: https://discord.gg/tokio
-[`Bytes`]: https://docs.rs/bytes/1.latest/bytes/struct.Bytes.html
+[`Bytes`]: https://docs.rs/bytes/1/bytes/struct.Bytes.html
 [`Method`]: https://docs.rs/http/latest/http/method/struct.Method.html
 [`HeaderMap`]: https://docs.rs/http/latest/http/header/struct.HeaderMap.html
-[`BodyStream`]: https://docs.rs/axum/latest/axum/extract/struct.BodyStream.html
+[`BodyStream`]: https://docs.rs/axum/0.1/axum/extract/struct.BodyStream.html
 [`Body`]: https://docs.rs/axum/latest/axum/body/struct.Body.html
-[`Form`]: https://docs.rs/axum/latest/axum/extract/struct.Form.html
+[`Form`]: https://docs.rs/axum/0.1/axum/extract/struct.Form.html
 [`TraceLayer`]: https://docs.rs/tower-http/latest/tower_http/trace/struct.TraceLayer.html
 [`tonic`]: https://crates.io/crates/tonic
 [`Uri`]: https://docs.rs/http/latest/http/uri/struct.Uri.html
 [`Query`]: https://docs.rs/axum/latest/axum/extract/struct.Query.html
-[`UrlParams`]: https://docs.rs/axum/latest/axum/extract/struct.UrlParams.html
-[`UrlParamsMap`]: https://docs.rs/axum/latest/axum/extract/struct.UrlParamsMap.html
+[`UrlParams`]: https://docs.rs/axum/0.1/axum/extract/struct.UrlParams.html
+[`UrlParamsMap`]: https://docs.rs/axum/0.1/axum/extract/struct.UrlParamsMap.html
 [`Response`]: https://docs.rs/http/latest/http/response/struct.Response.html
