@@ -773,9 +773,16 @@ impl Future for Delay {
         }
 
         // By now, the waker is stored and the timer thread is started.
-        // The duration has not elapsed (recall that we checked for this
-        // first thing), ergo the future has not completed so we must
-        // return `Poll::Pending`.
+        // Check the current instant again before returning. The timer
+        // thread may have fired between the first check and the waker
+        // update above, in which case it woke the old waker and will not
+        // wake the new one. Returning `Pending` then would hang the task.
+        if Instant::now() >= self.when {
+            return Poll::Ready(());
+        }
+
+        // The duration has not elapsed, ergo the future has not completed
+        // so we must return `Poll::Pending`.
         //
         // The `Future` trait contract requires that when `Pending` is
         // returned, the future ensures that the given waker is signalled
@@ -795,7 +802,9 @@ impl Future for Delay {
 It is a bit involved, but the idea is, on each call to `poll`, the future checks
 if the supplied waker matches the previously recorded waker. If the two wakers
 match, then there is nothing else to do. If they do not match, then the recorded
-waker must be updated.
+waker must be updated. After the waker is recorded, the future checks the
+deadline one more time: the timer thread may have already fired and woken the
+old waker, and nothing would wake the new one.
 
 ## `Notify` utility
 
