@@ -86,7 +86,7 @@ impl Connection {
 You can find the details of the Redis wire protocol [here][proto]. The full
 `Connection` code is found [here][full].
 
-[proto]: https://redis.io/topics/protocol
+[proto]: https://redis.io/docs/latest/develop/reference/protocol-spec
 [full]: https://github.com/tokio-rs/mini-redis/blob/tutorial/src/connection.rs
 
 # Buffered reads
