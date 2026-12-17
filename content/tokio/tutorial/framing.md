@@ -86,8 +86,14 @@ impl Connection {
 You can find the details of the Redis wire protocol [here][proto]. The full
 `Connection` code is found [here][full].
 
+This tutorial implements framing directly to show how buffering and parsing
+fit together. If you already have a codec, [`tokio_util::codec::Framed`][framed]
+can wrap an asynchronous I/O stream and expose incoming frames through a
+`Stream` and outgoing frames through a `Sink`.
+
 [proto]: https://redis.io/topics/protocol
 [full]: https://github.com/tokio-rs/mini-redis/blob/tutorial/src/connection.rs
+[framed]: https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html
 
 # Buffered reads
 
