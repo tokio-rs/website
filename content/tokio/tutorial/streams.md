@@ -175,11 +175,11 @@ Let's see how we can work with streams to expand on this program.
 
 # Adapters
 
-Functions that take a [`Stream`] and return another [`Stream`] are often called
-'stream adapters', as they're a form of the 'adapter pattern'. Common stream
-adapters include [`map`], [`take`], and [`filter`].
+A *stream adapter* wraps a [`Stream`] and produces another stream. For
+example, [`map`] transforms each item, [`filter`] selects which items to
+yield, and [`take`] limits how many items the new stream yields.
 
-Lets update the Mini-Redis so that it will exit. After receiving three messages,
+Let's update the Mini-Redis example so that it will exit. After receiving three messages,
 stop iterating messages. This is done using [`take`]. This adapter limits the
 stream to yield at **most** `n` messages.
 
