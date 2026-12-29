@@ -429,10 +429,16 @@ You can find the entire code [here][full].
 
 # Backpressure and bounded channels
 
-Whenever concurrency or queuing is introduced, it is important to ensure that the
-queing is bounded and the system will gracefully handle the load. Unbounded queues
-will eventually fill up all available memory and cause the system to fail in
-unpredictable ways.
+Consider the `mpsc::channel(32)` from earlier. If the receiver falls behind
+and the channel fills up, the next `send(message).await` waits for space.
+While waiting, the sending task yields, so the runtime can run other tasks,
+including the receiver. Once the receiver takes a message, a waiting sender
+can make progress.
+
+This is **backpressure**: a slow consumer limits how fast a producer can
+send more work. With an unbounded channel, the producer could keep sending
+messages faster than the receiver can process them, eventually exhausting
+available memory.
 
 Tokio takes care to avoid implicit queuing. A big part of this is the fact that
 async operations are lazy. Consider the following:
