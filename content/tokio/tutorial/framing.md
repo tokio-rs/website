@@ -91,7 +91,7 @@ fit together. If you already have a codec, [`tokio_util::codec::Framed`][framed]
 can wrap an asynchronous I/O stream and expose incoming frames through a
 `Stream` and outgoing frames through a `Sink`.
 
-[proto]: https://redis.io/topics/protocol
+[proto]: https://redis.io/docs/latest/develop/reference/protocol-spec
 [full]: https://github.com/tokio-rs/mini-redis/blob/tutorial/src/connection.rs
 [framed]: https://docs.rs/tokio-util/latest/tokio_util/codec/struct.Framed.html
 
