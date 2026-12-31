@@ -141,7 +141,9 @@ enum Command {
 
 # Create the channel
 
-In the `main` function, an `mpsc` channel is created.
+Replace the first attempt in `src/bin/client.rs` with the `Command` definition
+above and the following code. Keep the imports and `Command` outside `main`.
+We'll fill in the rest of `main` after creating the `mpsc` channel.
 
 ```rust
 use tokio::sync::mpsc;
@@ -166,7 +168,9 @@ they are received, the channel will store them. Once the 32 messages are stored
 in the channel, calling `send(...).await` will go to sleep until a message has
 been removed by the receiver.
 
-Sending from multiple tasks is done by **cloning** the `Sender`. For example:
+Sending from multiple tasks is done by **cloning** the `Sender`. The following
+standalone example sends strings to illustrate cloning. Keep it separate from
+the Redis client, which will send `Command` values.
 
 ```rust
 use tokio::sync::mpsc;
@@ -204,9 +208,10 @@ will not be used again.
 
 # Spawn manager task
 
-Next, spawn a task that processes messages from the channel. First, a client
-connection is established to Redis. Then, received commands are issued via the
-Redis connection.
+Return to `src/bin/client.rs` and add `use mini_redis::client;` to the imports.
+Put the `let manager = ...` block inside `main` where we left
+`// ... Rest comes here`. The manager takes ownership of `rx`, connects to
+Redis and issues the commands it receives.
 
 ```rust
 use mini_redis::client;
@@ -238,8 +243,9 @@ let manager = tokio::spawn(async move {
 # }
 ```
 
-Now, update the two tasks to send commands over the channel instead of issuing
-them directly on the Redis connection.
+Still inside `main`, add the two sender tasks after the manager block.
+They send commands over the channel instead of issuing them directly on the
+Redis connection.
 
 ```rust
 # #[derive(Debug)]
@@ -273,8 +279,12 @@ let t2 = tokio::spawn(async move {
 # }
 ````
 
-At the bottom of the `main` function, we `.await` the join handles to ensure the
-commands fully complete before the process exits.
+The tasks take ownership of `tx` and `tx2`. When both tasks finish, the channel
+closes and the manager can exit its receive loop. If you give each task a clone
+instead, call `drop(tx)` on the original sender before awaiting the manager.
+Otherwise, the manager will keep waiting for another command.
+
+At the bottom of `main`, await the join handles to let all three tasks finish.
 
 ```rust
 # type Jh = tokio::task::JoinHandle<()>;
